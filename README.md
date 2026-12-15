@@ -2,7 +2,7 @@
 
 A template for a talk: a [letterbox](https://github.com/EmilHvitfeldt/quarto-revealjs-letterbox)
 reveal.js deck, set up for the slides hub (<https://slides.mitchelloharawild.com/>)
-with the [`slides-hub`](https://github.com/mitchelloharawild/hub-slides) extension.
+with the [`slides-hub`](https://github.com/mitchelloharawild/slides/tree/extension) extension.
 
 ## Starting a talk
 
@@ -31,7 +31,7 @@ with the [`slides-hub`](https://github.com/mitchelloharawild/hub-slides) extensi
 ## Unsplash credits
 
 Photo credits for Unsplash images are optional and separate:
-`quarto add mitchelloharawild/unsplash-credits`, then add `unsplash-credits`
+`quarto add mitchelloharawild/quarto-unsplash-credits`, then add `unsplash-credits`
 to `filters:` and put `::: {.unsplash-credits}` / `:::` on the credits slide.
 Name the image files as Unsplash downloads them
 (`<name>-<id>-unsplash.jpg`). The filter reads the committed `unsplash.yml`
@@ -59,7 +59,7 @@ This renders and publishes to the repo's `gh-pages` branch
 `gh` isn't installed or signed in, the hub picks the deck up within the hour.
 No workflow or secret is needed in this repo.
 
-To update the extension: `quarto update extension mitchelloharawild/hub-slides`.
+To update the extension: `quarto update extension mitchelloharawild/slides@extension`.
 
 To serve a deck on the hub without listing it, set `listed: false` under
 `slides-hub:`.
