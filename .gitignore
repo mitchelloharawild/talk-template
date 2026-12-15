@@ -1,0 +1,7 @@
+_site/
+.quarto/
+*_cache/
+.Rprofile
+.Renviron
+.httr-oauth
+_dev/

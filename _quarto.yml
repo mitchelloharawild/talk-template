@@ -1,0 +1,17 @@
+project:
+  type: website
+  post-render: _extensions/mitchelloharawild/slides-hub/bundle.ts
+  # Only the deck is rendered; add other pages here if the talk has any.
+  render:
+    - index.qmd
+
+execute:
+  freeze: auto
+  echo: false
+
+filters:
+  - slides-hub
+
+# slides-hub:
+#   exclude:            # tracked files the deck doesn't need in the bundle
+#     - data/large.csv

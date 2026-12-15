@@ -1,0 +1,33 @@
+---
+format:
+  letterbox-revealjs:
+    width: 1280
+    height: 720
+pagetitle: "Talk title"
+author: Mitchell O'Hara-Wild
+date: 2027-01-01
+description: >
+  A short abstract, in Markdown.
+categories: [r]
+image: preview.png
+citation:
+  type: speech
+  genre: Contributed talk
+  event-title: "Event name"
+  event-place: City, Country
+  url: https://slides.mitchelloharawild.com/talk-slug/
+# other-links:
+#   - {text: Video, href: "https://youtu.be/…", icon: play-btn}
+#   - {text: Event, href: "https://…", icon: calendar-event}
+slides-hub:
+  slug: talk-slug
+  # listed: false       # served on the hub, but not listed
+---
+
+## Talk title
+
+Event name, City, Country
+
+## A slide
+
+Content.
