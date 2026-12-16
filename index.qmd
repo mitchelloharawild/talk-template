@@ -17,10 +17,10 @@ citation:
   event-place: City, Country
   url: https://slides.mitchelloharawild.com/talk-slug/
 # other-links:
-#   - {text: Video, href: "https://youtu.be/…", icon: play-btn}
 #   - {text: Event, href: "https://…", icon: calendar-event}
 slides-hub:
   slug: talk-slug
+  # video: https://www.youtube.com/watch?v=…   # the recording, once there is one
   # listed: false       # served on the hub, but not listed
 ---
 
