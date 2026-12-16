@@ -39,7 +39,7 @@ extension.
 1.  Create the talk repo from this template (`talk-<topic>-<event>`).
 2.  In `index.qmd`, fill in the front matter: `pagetitle`, `date`,
     `description` (the abstract), the `citation:` block (event, place,
-    kind of talk), and `slides-hub: slug:`, the deck’s folder on the
+    kind of talk), and `hub: slug:`, the deck’s folder on the
     hub. Replace `preview.png` with a screenshot of the title slide: it
     is the hub listing’s thumbnail, the poster of the recording and the
     README’s image.
@@ -65,7 +65,7 @@ extension.
   are picked up by the `slides-hub` filter. No `project.resources` is
   needed.
 - Tracked files the deck doesn’t need (large data only code reads) can
-  be left out of the hub’s copy with `slides-hub: exclude:` in
+  be left out of the hub’s copy with `hub: exclude:` in
   `_quarto.yml`.
 
 ### Unsplash credits
@@ -101,11 +101,13 @@ up within the hour. No workflow or secret is needed in this repo.
 
 ### After the talk
 
-When the recording is up, add it under `slides-hub:` in `index.qmd`’s
+When the recording is up, add it under `hub:` in `index.qmd`’s
 front matter, then render the README, commit and push:
 
 ``` yaml
-slides-hub:
+hub:
+  repo: mitchelloharawild/slides   # the hub's repository (owner/name)
+  url: https://slides.mitchelloharawild.com/   # the hub's address (for the canonical link)
   slug: talk-slug
   video: https://www.youtube.com/watch?v=…
 ```
@@ -118,4 +120,4 @@ To update the extension:
 `quarto update extension mitchelloharawild/slides@extension`.
 
 To serve a deck on the hub without listing it, set `listed: false` under
-`slides-hub:`.
+`hub:`.

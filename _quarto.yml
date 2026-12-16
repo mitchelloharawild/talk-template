@@ -12,6 +12,6 @@ execute:
 filters:
   - slides-hub
 
-# slides-hub:
+# hub:
 #   exclude:            # tracked files the deck doesn't need in the bundle
 #     - data/large.csv

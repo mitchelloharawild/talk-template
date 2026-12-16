@@ -7,13 +7,12 @@
 -- Writes, from what the front matter has:
 --   # <pagetitle>
 --   <Kind> at <event> in <place> (<date>).
---   Slides: <hub URL from slides-hub.slug, else citation.url>
---   Recording: <slides-hub.video>, and the `image` (the title slide)
+--   Slides: <hub URL from hub.slug, else citation.url>
+--   Recording: <hub.video>, and the `image` (the title slide)
 --   linking to it (to the slides without a recording)
 --   #### Abstract
 --   <description>
 
-local SITE = "https://slides.mitchelloharawild.com/"
 
 local MONTHS = {
   "January", "February", "March", "April", "May", "June", "July",
@@ -86,13 +85,25 @@ return {
     end
 
     local citation = type(meta.citation) == "table" and meta.citation or {}
-    local hub = type(meta["slides-hub"]) == "table" and meta["slides-hub"] or {}
+    local hub = type(meta.hub) == "table" and meta.hub or {}
     local title = str(citation.title) or str(meta.pagetitle) or str(meta.title) or used
     local event, place = str(citation["event-title"]), str(citation["event-place"])
     local date = long_date(meta.date)
     local kind = str(citation.genre) or "Talk"
     local slug = str(hub.slug)
-    local slides = (slug and (SITE .. slug .. "/")) or str(citation.url)
+    -- the hub's address: hub.url, else https://<owner>.github.io/<name>/ from hub.repo
+    local site = str(hub.url)
+    local repo = str(hub.repo)
+    if not site and repo and repo:match("^[%w_.-]+/[%w_.-]+$") then
+      local owner, name = repo:match("^([^/]+)/(.+)$")
+      if name:lower() == owner:lower() .. ".github.io" then
+        site = "https://" .. name:lower() .. "/"
+      else
+        site = "https://" .. owner:lower() .. ".github.io/" .. name .. "/"
+      end
+    end
+    if site and not site:match("/$") then site = site .. "/" end
+    local slides = (slug and site and (site .. slug .. "/")) or str(citation.url)
     local video = str(hub.video)
     local image = str(meta.image)
 

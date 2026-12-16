@@ -18,7 +18,9 @@ citation:
   url: https://slides.mitchelloharawild.com/talk-slug/
 # other-links:
 #   - {text: Event, href: "https://…", icon: calendar-event}
-slides-hub:
+hub:
+  repo: mitchelloharawild/slides   # the hub's repository (owner/name)
+  url: https://slides.mitchelloharawild.com/   # the hub's address (for the canonical link)
   slug: talk-slug
   # video: https://www.youtube.com/watch?v=…   # the recording, once there is one
   # listed: false       # served on the hub, but not listed
